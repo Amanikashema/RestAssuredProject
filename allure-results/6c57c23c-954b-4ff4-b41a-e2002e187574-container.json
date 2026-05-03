@@ -1,0 +1,1 @@
+{"uuid":"6c57c23c-954b-4ff4-b41a-e2002e187574","name":"Tests.RestAssuredTests","children":["40cf0195-096b-4a03-91a1-b7c8f04b9b3f"],"befores":[{"name":"setUpData","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1777752995830,"stop":1777752995856}],"afters":[],"start":1777752995828,"stop":1777752996404}
