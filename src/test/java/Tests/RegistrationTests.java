@@ -43,6 +43,7 @@ public class RegistrationTests {
         Response response = UserRequestBuilder.registerUser(firstName, lastName,email, password, confirmPassword , groupId);
         response.then().log().all();
         Assert.assertEquals(response.getStatusCode(), 201);
+        Assert.assertEquals(response.jsonPath().getString("message"), "Registration submitted successfully. Your account is pending admin approval.");
     }
 
     @Test(priority = 2)
@@ -51,6 +52,7 @@ public class RegistrationTests {
         Response response = AdminRequestBuilder.adminLogin();
         response.then().log().all();
         Assert.assertEquals(response.getStatusCode(), 200);
+        Assert.assertEquals(response.jsonPath().getString("message"), "Login successful");
     }
 
     @Test(priority = 3)
@@ -58,7 +60,7 @@ public class RegistrationTests {
         Response response = AdminRequestBuilder.approveUser();
         response.then().log().all();
         Assert.assertEquals(response.getStatusCode(), 200);
-
+        Assert.assertEquals(response.jsonPath().getString("message"), "User approved successfully");
     }
 
     @Test(priority = 4)
@@ -66,6 +68,7 @@ public class RegistrationTests {
         Response response = UserRequestBuilder.userLogin( email, password);
         response.then().log().all();
         Assert.assertEquals(response.getStatusCode(), 200);
+        Assert.assertEquals(response.jsonPath().getString("message"), "Login successful");
     }
 
 
